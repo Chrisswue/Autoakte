@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AutoAkte</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AutoAkte">
+<meta name="theme-color" content="#1f4d3d">
+<style>
+:root{--bg:#e8ede9;--card:#fbfdfb;--ink:#16211c;--mut:#56645d;--line:#c9d3cc;--acc:#1f4d3d;--onacc:#fff;--soft:#dbe5de;--warn:#8a4b00;--warnbg:#fbe8cb;--bad:#a1271f;--badbg:#f8dcd8;--ok:#1d6a45;--okbg:#d3ecdd;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101714;--card:#1a2420;--ink:#e9f0ec;--mut:#a0afa7;--line:#33413a;--acc:#8fcfb2;--onacc:#0d1a14;--soft:#25322c;--warn:#ffc983;--warnbg:#46300f;--bad:#ffb0a8;--badbg:#4a1f1b;--ok:#9be0b9;--okbg:#17412c;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+#app{max-width:640px;margin:auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;display:flex;align-items:center;gap:10px}
+header h1{font-size:24px;margin:0;flex:1;letter-spacing:-.02em;min-width:0}
+h2{font-size:19px;margin:26px 0 10px}
+button,.btn{font:inherit;font-weight:600;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.full{width:100%}.danger{color:var(--bad)}.plain{border:0;background:none;padding:10px 6px}
+.sync{font-size:14px;font-weight:500;min-height:44px;padding:6px 12px}
+input,select,textarea{font:inherit;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+label{display:block;margin:0 0 14px;font-size:15px;color:var(--mut)}label>input,label>select,label>textarea{margin-top:4px;font-size:17px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.chips button{white-space:nowrap;min-height:44px;padding:6px 14px;font-size:15px;flex:none}.chips .on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.card a.top{display:block;padding:14px 16px;color:inherit;text-decoration:none}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.name{font-size:20px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.mut{color:var(--mut);font-size:15px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.facts b{display:block;font-size:17px}.facts span{font-size:14px;color:var(--mut)}
+.plate{display:inline-flex;align-items:stretch;border:1.5px solid #222;border-radius:4px;background:#fff;color:#111;font-weight:700;font-size:15px;letter-spacing:.05em;overflow:hidden;margin-top:6px}.plate i{background:#123f9c;width:9px}.plate span{padding:1px 8px}
+.badge{font-size:14px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;background:var(--soft)}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.alerts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.foot{border-top:1px solid var(--line)}.foot button{border:0;border-radius:0;width:100%;color:var(--acc);background:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .pri{grid-column:1/-1}
+.ev{padding:12px 16px;border-bottom:1px solid var(--line)}.ev:last-child{border:0}.ev p{margin:4px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}.ev button{min-height:44px;font-size:15px;padding:6px 10px}
+dl{margin:0;padding:6px 16px}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}dl div:last-child{border:0}dt{color:var(--mut)}dd{margin:0;text-align:right;overflow-wrap:anywhere;min-width:0}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:640px;max-height:92dvh;margin:auto auto 0;border-radius:18px 18px 0 0}dialog::backdrop{background:#0009}dialog>div{padding:18px 16px calc(18px + env(safe-area-inset-bottom))}dialog h2{margin-top:0}dialog img{width:100%;border-radius:10px;display:block;margin-bottom:12px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:608px;margin:auto;background:#16211c;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:9;min-height:52px}#toast button{background:none;color:#a9e6c8;border:0}
+.note{padding:12px 14px;border-radius:10px;margin:0 0 14px;font-size:15px}.err{color:var(--bad);font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flist{font-size:15px;color:var(--mut);margin:8px 0 14px}
+</style></head><body><div id="app"></div><dialog id="dlg"><div id="dc"></div></dialog><div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+// Hier den App-Schlüssel aus der Dropbox App Console eintragen (kein Geheimnis):
+const APP_KEY='';
+const STAND_TAGE=60, VORLAUF=30;
+
+const STATUS={bereit:['Fahrbereit','ok'],unterwegs:['Unterwegs',''],werkstatt:['Werkstatt','warn'],eingelagert:['Eingelagert',''],defekt:['Nicht fahrbereit','bad']};
+const TYP={fahrt:'Gefahren',service:'Service',rechnung:'Rechnung',mangel:'Mangel',datei:'Foto / Dokument',notiz:'Notiz',status:'Status'};
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const LS={get(k,d){try{const v=localStorage.getItem('aa_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){localStorage.setItem('aa_'+k,JSON.stringify(v))},del(k){localStorage.removeItem('aa_'+k)}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'), today=()=>iso(new Date());
+const dfmt=s=>s?s.split('-').reverse().join('.'):'–';
+const days=s=>Math.round((new Date(today()+'T12:00')-new Date(s+'T12:00'))/864e5);
+const ago=s=>{if(!s)return'unbekannt';const d=days(s);return d<0?dfmt(s):d===0?'heute':d===1?'gestern':d<60?`vor ${d} Tagen`:d<730?`vor ${Math.round(d/30.4)} Monaten`:`vor ${Math.floor(d/365)} Jahren`};
+const num=s=>{s=String(s||'').trim().replace(/[€\s]/g,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=Number(s);return isFinite(n)&&n>=0?n:NaN};
+const kmf=n=>n==null?'–':n.toLocaleString('de-DE')+' km', eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+
+/* ---------- Daten: Änderungen sind kleine Operationen, die auf den neuesten Stand angewendet werden ---------- */
+const empty=()=>({version:2,people:[],vehicles:[],events:[]});
+let base=LS.get('base',empty()), ops=LS.get('ops',[]), auth=LS.get('auth',null), demo=LS.get('demo',false), me=LS.get('me','');
+let db, state='idle', lastErr='', filter='alle', query='', folderFiles={};
+const slug=s=>s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,50);
+function apply(d,o){
+  if(o.t==='person'){if(!d.people.includes(o.name))d.people.push(o.name)}
+  else if(o.t==='car'){let v=d.vehicles.find(v=>v.id===o.id);
+    if(!v){const nr=Math.max(0,...d.vehicles.map(v=>v.nr))+1;v={id:o.id,nr,status:'bereit',folder:`CAR-${String(nr).padStart(3,'0')}_${slug(o.f.marke+'_'+o.f.modell)}`};d.vehicles.push(v)}
+    Object.assign(v,o.f)}
+  else if(o.t==='event'){if(!d.events.some(e=>e.id===o.e.id))d.events.push(o.e);const v=d.vehicles.find(v=>v.id===o.e.vid);if(v&&o.v)Object.assign(v,o.v)}
+  else if(o.t==='patch'){const e=d.events.find(e=>e.id===o.id);if(e)Object.assign(e,o.f)}
+  else if(o.t==='del')d.events=d.events.filter(e=>e.id!==o.id);
+}
+function rebuild(){db=structuredClone(base);ops.forEach(o=>apply(db,o))}
+function commit(...list){
+  if(demo){list.forEach(o=>apply(base,o));LS.set('base',base)}else{ops.push(...list);LS.set('ops',ops)}
+  rebuild();render();if(!demo)sync();
+}
+const evs=v=>db.events.filter(e=>e.vid===v.id).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
+const maxd=(...a)=>a.filter(Boolean).sort().pop()||'';
+function info(v){const e=evs(v);return{
+  drive:maxd(v.fahrt0,...e.filter(x=>x.type==='fahrt').map(x=>x.date)),
+  serv:maxd(v.service0,...e.filter(x=>x.type==='service').map(x=>x.date)),
+  km:[v.km,...e.map(x=>x.km)].filter(x=>x!=null).reduce((a,b)=>a==null?b:Math.max(a,b),null),
+  open:e.filter(x=>x.type==='mangel'&&!x.done).length}}
+function alerts(v,i=info(v)){const a=[];const due=(d,n)=>{if(!d)return;const x=-days(d);if(x<0)a.push(['bad',n+' überfällig']);else if(x<=VORLAUF)a.push(['warn',x===0?n+' heute fällig':x===1?n+' morgen fällig':`${n} in ${x} Tagen`])};
+  due(v.hu,'TÜV');due(v.nextService,'Service');if(i.open)a.push(['bad',i.open===1?'1 Mangel offen':i.open+' Mängel offen']);
+  if(i.drive&&v.status==='bereit'&&days(i.drive)>STAND_TAGE)a.push(['warn',`Steht seit ${days(i.drive)} Tagen`]);return a}
+
+/* ---------- Dateien zwischenspeichern (IndexedDB) ---------- */
+let idbP;const idb=()=>idbP||=new Promise((ok,no)=>{const r=indexedDB.open('autoakte',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'path'});r.onsuccess=()=>ok(r.result);r.onerror=()=>{idbP=null;no(r.error)}});
+async function st(mode,fn){const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('files',mode),r=fn(t.objectStore('files'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})}
+const box={put:f=>st('readwrite',s=>s.put(f)),all:()=>st('readonly',s=>s.getAll()),get:p=>st('readonly',s=>s.get(p)),del:p=>st('readwrite',s=>s.delete(p)),clear:()=>st('readwrite',s=>s.clear())};
+
+/* ---------- Dropbox ---------- */
+const appKey=()=>APP_KEY||LS.get('key','');
+const redirect=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function authUrl(withRedirect){
+  const ver=b64(crypto.getRandomValues(new Uint8Array(48)));LS.set(withRedirect?'pkce':'pkce_code',{ver,state:uid()});
+  const ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
+  const p=new URLSearchParams({client_id:appKey(),response_type:'code',code_challenge:ch,code_challenge_method:'S256',token_access_type:'offline'});
+  if(withRedirect){p.set('redirect_uri',redirect());p.set('state',LS.get('pkce').state)}
+  return'https://www.dropbox.com/oauth2/authorize?'+p}
+async function tokenCall(body){const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({client_id:appKey(),...body})});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(j.error_description||'Anmeldung fehlgeschlagen');e.grant=j.error==='invalid_grant';throw e}return j}
+async function finish(code,ver,withRedirect){
+  const j=await tokenCall({grant_type:'authorization_code',code,code_verifier:ver,...(withRedirect?{redirect_uri:redirect()}:{})});
+  if(!j.refresh_token)throw Error('Dropbox hat keinen dauerhaften Zugang geliefert.');
+  if(demo){base=empty();LS.set('base',base);demo=false;LS.set('demo',false);me='';LS.del('me');await box.clear().catch(()=>{})}
+  auth={refresh:j.refresh_token,access:j.access_token,exp:Date.now()+(j.expires_in-120)*1e3};LS.set('auth',auth);LS.del('pkce');LS.del('pkce_code');lastErr='';
+  rebuild();await sync();render()}
+async function token(force){if(force||Date.now()>auth.exp){try{const j=await tokenCall({grant_type:'refresh_token',refresh_token:auth.refresh});auth={...auth,access:j.access_token,exp:Date.now()+(j.expires_in-120)*1e3};LS.set('auth',auth)}catch(e){if(e.grant){auth=null;LS.del('auth');e.message='Der Zugang wurde getrennt. Bitte neu verbinden.'}throw e}}return auth.access}
+const asc=o=>JSON.stringify(o).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+async function dbx(ep,arg,body,content,retry){
+  const h={Authorization:'Bearer '+await token(retry)};
+  if(content){h['Dropbox-API-Arg']=asc(arg);if(body!==undefined)h['Content-Type']='application/octet-stream'}else h['Content-Type']='application/json';
+  const r=await fetch(`https://${content?'content':'api'}.dropboxapi.com/2/${ep}`,{method:'POST',headers:h,body:content?body:JSON.stringify(arg)});
+  if(r.status===401&&!retry)return dbx(ep,arg,body,content,true);
+  if(!r.ok){const t=await r.text();const e=Error(r.status===429?'Dropbox ist gerade ausgelastet. Gleich nochmal versuchen.':t.includes('missing_scope')?'In der Dropbox App Console fehlt eine Berechtigung.':t.includes('insufficient_space')?'Die Dropbox ist voll.':'Dropbox-Fehler '+r.status);e.status=r.status;e.body=t;throw e}
+  return r}
+async function pull(){
+  try{const r=await dbx('files/download',{path:'/autoakte.json'},undefined,true);const rev=JSON.parse(r.headers.get('dropbox-api-result')).rev;const d=await r.json();
+    if(!Array.isArray(d.vehicles)||!Array.isArray(d.events)||!Array.isArray(d.people))throw Error('autoakte.json hat ein unbekanntes Format. Es wurde nichts überschrieben.');return{d,rev}}
+  catch(e){if(e.status===409&&e.body.includes('not_found'))return{d:structuredClone(base),rev:null};throw e}}
+let running=null,again=false;
+function sync(){if(demo||!auth)return Promise.resolve();if(running){again=true;return running}
+  running=(async()=>{state='busy';syncUi();try{do{again=false;await cycle()}while(again);state='ok';lastErr=''}catch(e){state=(e instanceof TypeError||!navigator.onLine)?'offline':'err';lastErr=e.message}
+    running=null;if(!auth)render();else syncUi()})();return running}
+async function cycle(){
+  for(let n=0;;n++){const sent=ops.slice(),{d,rev}=await pull();sent.forEach(o=>apply(d,o));
+    if(sent.length){try{await dbx('files/upload',{path:'/autoakte.json',mode:rev?{'.tag':'update',update:rev}:'add',mute:true,strict_conflict:true},new Blob([JSON.stringify(d,null,1)]),true)}
+      catch(e){if(e.status===409&&e.body.includes('conflict')&&n<6){await new Promise(r=>setTimeout(r,200+Math.random()*600));continue}throw e}}
+    const changed=JSON.stringify(d)!==JSON.stringify(base)||sent.length;
+    base=d;const ids=new Set(sent.map(o=>o.oid));ops=ops.filter(o=>!ids.has(o.oid));LS.set('base',base);LS.set('ops',ops);rebuild();if(changed){folderFiles={};render()}
+    for(const o of sent)if(o.t==='car'&&o.isNew){const v=d.vehicles.find(v=>v.id===o.id);await dbx('files/create_folder_batch',{paths:['Bilder','Dokumente','Rechnungen'].map(s=>`/${v.folder}/${s}`)}).catch(()=>{})}
+    break}
+  for(const f of await box.all()){const v=base.vehicles.find(v=>v.id===f.vid);if(!v)continue;
+    await dbx('files/upload',{path:`/${v.folder}/${f.path.split('/').slice(1).join('/')}`,mode:'add',mute:true},f.blob,true);await box.del(f.path);delete folderFiles[f.vid];if(location.hash.endsWith(v.id))loadFolder(v)}
+}
+const op=o=>({oid:uid(),...o});
+
+/* ---------- Oberfläche ---------- */
+let tt;function toast(m,act,fn){const t=$('#toast');t.hidden=false;t.innerHTML=`<span>${esc(m)}</span>`;if(act){const b=document.createElement('button');b.textContent=act;b.onclick=()=>{t.hidden=true;fn()};t.append(b)}clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,act?7000:3500)}
+function syncText(){return demo?'Testmodus':state==='busy'?'Speichert …':state==='offline'?(ops.length?`Offline, ${ops.length} wartet`:'Offline'):state==='err'?'Fehler':ops.length?'Wartet':'Gespeichert'}
+function syncUi(){const b=$('.sync');if(b){b.textContent=syncText();b.classList.toggle('bad',state==='err')}}
+function plate(p){return p?`<div class="plate"><i></i><span>${esc(p)}</span></div>`:''}
+const badge=v=>{const s=STATUS[v.status]||STATUS.bereit;return`<span class="badge ${s[1]}">${s[0]}</span>`};
+const nm=v=>esc(v.marke+' '+v.modell);
+function render(){
+  const a=$('#app');if(!demo&&!auth)return a.innerHTML=vSetup();
+  if(!me)return a.innerHTML=vName();
+  const m=location.hash.match(/^#\/auto\/(.+)$/),v=m&&db.vehicles.find(v=>v.id===m[1]);
+  if(v){a.innerHTML=vCar(v);loadFolder(v)}else{const f=document.activeElement?.id==='q';a.innerHTML=vList();if(f){const q=$('#q');q.focus();q.setSelectionRange(query.length,query.length)}}
+}
+function vSetup(){const k=appKey();return`<header><h1>AutoAkte</h1></header>
+${lastErr?`<div class="note bad">${esc(lastErr)}</div>`:''}
+${ops.length?`<div class="note warn">${ops.length} Einträge warten auf diesem Handy und werden nach dem Verbinden gespeichert.</div>`:''}
+${APP_KEY?'':`<label>Dropbox App-Schlüssel<input id="key" value="${esc(k)}" autocapitalize="off" autocomplete="off" spellcheck="false"></label>`}
+<h2>Meine Dropbox</h2><p class="mut">Für den Inhaber der Dropbox, auf dem eigenen Handy.</p><button class="pri full" data-a="login">Mit Dropbox verbinden</button>
+<h2>Zugang anfragen</h2><p class="mut">Für alle anderen. Schicke die Anfrage an den Inhaber. Er bestätigt sie auf seinem Handy und schickt dir einen Code zurück.</p>
+<button class="full" data-a="ask">Anfrage senden</button><label style="margin-top:14px">Code vom Inhaber<input id="code" autocapitalize="off" autocomplete="off" spellcheck="false"></label><button class="full" data-a="code">Code bestätigen</button>
+<p class="err" id="serr" role="alert"></p><h2>Erst ausprobieren</h2><button class="full" data-a="demo">Testmodus mit Beispielautos</button>`}
+function vName(){return`<header><h1>Wer bist du?</h1></header><p class="mut">Dein Name steht bei jedem Eintrag, den du machst.</p>
+${db.people.map(p=>`<button class="full" style="margin-bottom:10px" data-a="me" data-n="${esc(p)}">${esc(p)}</button>`).join('')}
+<label style="margin-top:14px">Neuer Name<input id="nname" autocomplete="given-name"></label><button class="pri full" data-a="newme">Weiter</button>`}
+function vList(){const all=db.vehicles.filter(v=>filter==='archiv'?v.archiv:!v.archiv),act=db.vehicles.filter(v=>!v.archiv);
+  const list=all.filter(v=>(filter==='alle'||filter==='archiv'||(filter==='todo'?alerts(v).length:v.status===filter))&&(v.marke+' '+v.modell+' '+(v.kz||'')).toLowerCase().includes(query.toLowerCase())).sort((a,b)=>(a.marke+a.modell).localeCompare(b.marke+b.modell,'de'));
+  const c=(k,l,n)=>`<button data-a="filter" data-k="${k}" class="${filter===k?'on':''}" aria-pressed="${filter===k}">${l} ${n}</button>`;
+  return`<header><h1>Sammlung</h1><button class="sync ${state==='err'?'bad':''}" data-a="menu">${syncText()}</button></header>
+<input id="q" type="search" placeholder="Auto oder Kennzeichen suchen" aria-label="Suchen" value="${esc(query)}">
+<div class="chips">${c('alle','Alle',act.length)}${c('todo','Zu erledigen',act.filter(v=>alerts(v).length).length)}${Object.entries(STATUS).map(([k,s])=>[k,s[0],act.filter(v=>v.status===k).length]).filter(x=>x[2]||filter===x[0]).map(x=>c(...x)).join('')}${db.vehicles.some(v=>v.archiv)?c('archiv','Archiv',db.vehicles.filter(v=>v.archiv).length):''}</div>
+${list.map(v=>{const i=info(v),al=alerts(v,i);return`<div class="card"><a class="top" href="#/auto/${v.id}"><div class="row"><div class="name">${nm(v)}</div>${badge(v)}</div>${plate(v.kz)}
+<div class="facts"><div><span>Zuletzt gefahren</span><b>${ago(i.drive)}</b></div><div><span>Letzter Service</span><b>${ago(i.serv)}</b></div></div>${al.length?`<div class="alerts">${al.map(x=>`<span class="badge ${x[0]}">${x[1]}</span>`).join('')}</div>`:''}</a>
+${v.archiv?'':`<div class="foot"><button data-a="quick" data-id="${v.id}">Heute gefahren</button></div>`}</div>`}).join('')||`<p class="mut">${db.vehicles.length?'Kein Auto passt zu dieser Auswahl.':'Noch keine Autos angelegt.'}</p>`}
+<button class="pri full" data-a="newcar">Auto hinzufügen</button>`}
+function fileBtns(e){return(e.files||[]).map((p,i)=>`<button data-a="file" data-vid="${e.vid}" data-p="${esc(p)}">${/pdf$/i.test(p)?'PDF':'Datei'} ${i+1} ansehen</button>`).join(' ')}
+function vCar(v){const i=info(v),al=alerts(v,i),e=evs(v),r=(k,x)=>x?`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`:'';
+  return`<header><button class="plain" data-a="back">‹ Zurück</button><span style="flex:1"></span><button class="sync ${state==='err'?'bad':''}" data-a="menu">${syncText()}</button></header>
+<div class="row"><div><h1 class="name" style="font-size:26px;margin:0">${nm(v)}</h1>${plate(v.kz)}</div>${badge(v)}</div>
+${al.length?`<div class="alerts">${al.map(x=>`<span class="badge ${x[0]}">${x[1]}</span>`).join('')}</div>`:''}
+<div class="facts" style="margin:16px 0"><div><span>Zuletzt gefahren</span><b>${ago(i.drive)}</b></div><div><span>Letzter Service</span><b>${ago(i.serv)}</b></div></div>
+<div class="grid"><button class="pri" data-a="ev" data-t="fahrt" data-id="${v.id}">Gefahren</button>${[['service','Service gemacht'],['rechnung','Rechnung'],['mangel','Mangel melden'],['datei','Foto / Dokument'],['notiz','Notiz']].map(x=>`<button data-a="ev" data-t="${x[0]}" data-id="${v.id}">${x[1]}</button>`).join('')}<button data-a="status" data-id="${v.id}">Status ändern</button></div>
+<h2>Fahrzeugdaten</h2><div class="card"><dl>${r('Kilometerstand',i.km==null?'':kmf(i.km))}${r('TÜV bis',v.hu&&dfmt(v.hu))}${r('Nächster Service',v.nextService&&dfmt(v.nextService))}${r('Standort',v.ort)}${r('Baujahr',v.bj)}${r('Fahrgestellnummer',v.fin)}${r('Notiz',v.note)}${r('Ordner',v.folder)}</dl><div class="foot"><button data-a="edit" data-id="${v.id}">Daten bearbeiten</button></div></div>
+<h2>Verlauf</h2>${e.length?`<div class="card">${e.map(x=>`<div class="ev"><div class="row"><b>${x.type==='mangel'?(x.done?'Mangel behoben':'Mangel offen'):TYP[x.type]}</b><span class="mut">${dfmt(x.date)}</span></div><div class="mut">${[esc(x.by),x.km!=null&&kmf(x.km),x.cost!=null&&eur(x.cost)].filter(Boolean).join(', ')}</div>${x.text?`<p>${esc(x.text)}</p>`:''}<div class="alerts">${fileBtns(x)}${x.type==='mangel'?`<button data-a="done" data-id="${x.id}">${x.done?'Wieder öffnen':'Behoben'}</button>`:''}<button class="plain danger" data-a="delev" data-id="${x.id}">Löschen</button></div></div>`).join('')}</div>`:'<p class="mut">Noch keine Einträge.</p>'}
+${demo?'':`<h2>Alle Dateien im Ordner</h2><div id="folder">${folderHtml(v)}</div>`}`}
+function folderHtml(v){const f=folderFiles[v.id];return!f?'<p class="mut">Wird geladen …</p>':f.err?`<p class="mut">${f.err}</p>`:f.length?`<div class="card">${f.map(x=>`<div class="ev"><button class="plain" style="text-align:left;overflow-wrap:anywhere" data-a="file" data-vid="${v.id}" data-p="${esc(x)}">${esc(x)}</button></div>`).join('')}</div>`:'<p class="mut">Der Ordner ist leer.</p>'}
+async function loadFolder(v){if(demo||folderFiles[v.id]&&!folderFiles[v.id].err)return;let out;
+  try{out=[];let j=await(await dbx('files/list_folder',{path:'/'+v.folder,recursive:true})).json();for(;;){out.push(...j.entries.filter(e=>e['.tag']==='file').map(e=>e.path_display.split('/').slice(2).join('/')));if(!j.has_more)break;j=await(await dbx('files/list_folder/continue',{cursor:j.cursor})).json()}out.sort()}
+  catch(e){out={err:e.status===409?'Der Ordner ist noch nicht angelegt.':'Dateien sind gerade nicht abrufbar.'}}
+  folderFiles[v.id]=out;const el=$('#folder');if(el&&location.hash.endsWith(v.id))el.innerHTML=folderHtml(v)}
+
+/* ---------- Dialoge ---------- */
+const dlg=$('#dlg');let picked=[];
+function show(html){$('#dc').innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+const hide=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)hide()});
+const F=(l,n,v='',x='')=>`<label>${l}<input name="${n}" value="${esc(v)}" ${x}></label>`, NUM='inputmode="decimal" autocomplete="off"', DATE='type="date"';
+const END=l=>`<p class="err" id="ferr" role="alert"></p><button class="pri full" type="submit">${l}</button><button class="plain full" type="button" data-a="close">Abbrechen</button>`;
+function evForm(v,t){picked=[];const title={fahrt:'Gefahren',service:'Service gemacht',rechnung:'Rechnung ablegen',mangel:'Mangel melden',datei:'Foto oder Dokument',notiz:'Notiz'}[t];
+  const next=v.nextService&&days(v.nextService)<-VORLAUF?v.nextService:'';
+  show(`<h2>${title}</h2><p class="mut">${nm(v)}</p><form data-f="ev" data-t="${t}" data-id="${v.id}">${F('Datum','date',today(),DATE+' required')}
+${['fahrt','service'].includes(t)?F('Kilometerstand','km','',NUM):''}${['service','rechnung'].includes(t)?F('Betrag in Euro','cost','',NUM):''}${t==='service'?F('Nächster Service fällig','next',next,DATE):''}
+<label>${t==='mangel'?'Was ist kaputt?':t==='service'?'Was wurde gemacht?':'Bemerkung'}<textarea name="text" rows="3" ${['mangel','notiz'].includes(t)?'required':''}></textarea></label>
+${t==='mangel'?`<label>Status danach<select name="status"><option value="">Unverändert</option>${Object.entries(STATUS).map(([k,s])=>`<option value="${k}">${s[0]}</option>`).join('')}</select></label>`:''}
+${t==='notiz'?'':`<div class="two"><button type="button" data-a="cam">Foto machen</button><button type="button" data-a="pick">Datei wählen</button></div><input id="cam" type="file" accept="image/*" capture="environment" hidden><input id="pick" type="file" accept="image/*,application/pdf" multiple hidden><p class="flist" id="fl"></p>`}${END('Speichern')}</form>`)}
+function carForm(v){const n=!v;v=v||{};show(`<h2>${n?'Auto hinzufügen':'Daten bearbeiten'}</h2><form data-f="car" data-id="${v.id||''}">${F('Marke','marke',v.marke,'required')}${F('Modell','modell',v.modell,'required')}${F('Kennzeichen','kz',v.kz,'autocapitalize="characters" autocomplete="off"')}<div class="two">${F('Baujahr','bj',v.bj,'inputmode="numeric"')}${F('Kilometerstand','km',v.km??'',NUM)}</div>
+${F('TÜV bis','hu',v.hu,DATE)}${F('Nächster Service','nextService',v.nextService,DATE)}${F('Zuletzt gefahren (vor der App)','fahrt0',v.fahrt0,DATE)}${F('Letzter Service (vor der App)','service0',v.service0,DATE)}${F('Standort','ort',v.ort)}${F('Fahrgestellnummer','fin',v.fin,'autocapitalize="characters" autocomplete="off"')}<label>Notiz<textarea name="note" rows="2">${esc(v.note)}</textarea></label>${END('Speichern')}
+${n?'':`<button class="plain full danger" type="button" data-a="arch" data-id="${v.id}">${v.archiv?'Aus dem Archiv holen':'Ins Archiv verschieben'}</button>`}</form>`)}
+async function shrink(f){if(!f.type.startsWith('image/'))return f;try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return b||f}catch{return f}}
+const fail=m=>{$('#ferr').textContent=m;return false};
+async function saveEv(f){const d=Object.fromEntries(new FormData(f)),t=f.dataset.t,v=db.vehicles.find(v=>v.id===f.dataset.id),km=num(d.km),cost=num(d.cost);
+  if(Number.isNaN(km)||Number.isNaN(cost))return fail('Bitte nur Zahlen bei Kilometer und Betrag eingeben.');
+  if(['rechnung','datei'].includes(t)&&!picked.length)return fail('Bitte ein Foto machen oder eine Datei wählen.');
+  const b=f.querySelector('[type=submit]');b.disabled=true;b.textContent='Speichert …';
+  const e={id:uid(),vid:v.id,type:t,date:d.date,by:me,at:Date.now(),text:d.text.trim()};if(km!=null)e.km=km;if(cost!=null)e.cost=cost;
+  try{e.files=[];for(const p of picked){const bl=await shrink(p),pdf=p.type==='application/pdf',ext=bl.type==='image/jpeg'?'jpg':pdf?'pdf':slug((p.name.split('.').pop()||'bin'))||'bin';
+    const sub=['rechnung','service'].includes(t)?'Rechnungen':pdf?'Dokumente':'Bilder',rel=`${sub}/${d.date}_${slug(TYP[t])}_${uid().slice(-6)}.${ext}`;await box.put({path:v.id+'/'+rel,vid:v.id,blob:bl});e.files.push(rel)}}
+  catch{b.disabled=false;b.textContent='Speichern';return fail('Die Datei konnte nicht auf dem Handy gespeichert werden. Ist der Speicher voll?')}
+  const ch={};if(t==='service')ch.nextService=d.next;if(d.status)ch.status=d.status;
+  hide();commit(op({t:'event',e,v:ch}));toast('Gespeichert')}
+function saveCar(f){const d=Object.fromEntries(new FormData(f));for(const k in d)d[k]=d[k].trim();d.km=num(d.km);if(Number.isNaN(d.km))return fail('Bitte beim Kilometerstand nur Zahlen eingeben.');if(!d.marke||!d.modell)return fail('Marke und Modell fehlen.');
+  const id=f.dataset.id||uid();hide();commit(op({t:'car',id,f:d,isNew:!f.dataset.id}));toast('Gespeichert');if(!f.dataset.id)location.hash='#/auto/'+id}
+async function view(vid,p){show('<p>Wird geladen …</p>');const v=db.vehicles.find(v=>v.id===vid),img=/\.(jpe?g|png|webp|gif)$/i.test(p);try{const l=await box.get(vid+'/'+p);const u=l?URL.createObjectURL(l.blob):(await(await dbx('files/get_temporary_link',{path:`/${v.folder}/${p}`})).json()).link;
+  show(`<h2 style="overflow-wrap:anywhere">${esc(p.split('/').pop())}</h2>${img?`<img src="${esc(u)}" alt="${esc(p)}">`:''}<a class="btn pri full" target="_blank" rel="noopener" href="${esc(u)}">Datei öffnen</a><button class="plain full" data-a="close">Schließen</button>`)}catch{show('<h2>Nicht verfügbar</h2><p>Die Datei ist gerade nicht erreichbar oder noch nicht hochgeladen.</p><button class="full" data-a="close">Schließen</button>')}}
+function setMe(n){me=n;LS.set('me',n);if(!db.people.includes(n))commit(op({t:'person',name:n}));else render()}
+function loadDemo(){demo=true;LS.set('demo',true);base=empty();const back=n=>iso(new Date(Date.now()-n*864e5));
+  [['Porsche','911 RS','HB-RS 73H','1973',12,200,400],['Ferrari','308 GTB','HB-FE 308H','1978',95,20,340],['Mercedes-Benz','300 SL','HB-SL 300H','1955',30,500,10],['BMW','2002 turbo','HB-BM 74H','1974',5,90,200],['Alfa Romeo','Spider','HB-AR 66H','1966',160,300,-8]].forEach((x,i)=>apply(base,{t:'car',id:'d'+i,f:{marke:x[0],modell:x[1],kz:x[2],bj:x[3],fahrt0:back(x[4]),service0:back(x[5]),hu:back(-x[6]),status:['bereit','bereit','werkstatt','unterwegs','eingelagert'][i]}}));LS.set('base',base);rebuild();render()}
+
+const A={
+ async login(){if(!key())return;location.href=await authUrl(true)},
+ async ask(){if(!key())return;const u=await authUrl(false);try{if(navigator.share)await navigator.share({text:'Zugang zur AutoAkte: Link öffnen, zulassen und mir den Code zurückschicken. '+u});else{await navigator.clipboard.writeText(u);toast('Link kopiert')}}catch(e){if(e.name!=='AbortError')show(`<h2>Anfrage</h2><p>Diesen Link an den Inhaber schicken:</p><p style="overflow-wrap:anywhere">${esc(u)}</p><button class="full" data-a="close">Schließen</button>`)}},
+ async code(){const c=$('#code').value.trim(),p=LS.get('pkce_code');if(!p)return serr('Bitte zuerst die Anfrage senden.');if(!c)return serr('Bitte den Code eingeben.');try{await finish(c,p.ver,false)}catch(e){serr('Der Code passt nicht oder ist abgelaufen. Bitte eine neue Anfrage senden. ('+e.message+')')}},
+ demo:loadDemo, me:b=>setMe(b.dataset.n), newme(){const n=$('#nname').value.trim();if(n)setMe(n)},
+ filter(b){filter=b.dataset.k;render()}, back(){location.hash=''}, close:hide,
+ quick(b){const e={id:uid(),vid:b.dataset.id,type:'fahrt',date:today(),by:me,at:Date.now(),text:''};commit(op({t:'event',e}));toast('Fahrt eingetragen','Rückgängig',()=>commit(op({t:'del',id:e.id})))},
+ newcar:()=>carForm(), edit:b=>carForm(car(b)), ev:b=>evForm(car(b),b.dataset.t),
+ status(b){const v=car(b);show(`<h2>Status ändern</h2>${Object.entries(STATUS).map(([k,s])=>`<button class="full ${v.status===k?'pri':''}" style="margin-bottom:10px" data-a="setst" data-id="${v.id}" data-k="${k}">${s[0]}</button>`).join('')}<button class="plain full" data-a="close">Abbrechen</button>`)},
+ setst(b){const v=car(b),k=b.dataset.k;hide();if(v.status!==k)commit(op({t:'event',e:{id:uid(),vid:v.id,type:'status',date:today(),by:me,at:Date.now(),text:STATUS[k][0]},v:{status:k}}))},
+ done(b){const e=db.events.find(e=>e.id===b.dataset.id);commit(op({t:'patch',id:e.id,f:{done:!e.done,doneBy:me}}))},
+ delev(b){show(`<h2>Eintrag löschen?</h2><p>Hochgeladene Dateien bleiben in der Dropbox.</p><button class="full danger" data-a="delyes" data-id="${b.dataset.id}">Löschen</button><button class="plain full" data-a="close">Abbrechen</button>`)},
+ delyes(b){hide();commit(op({t:'del',id:b.dataset.id}))},
+ arch(b){const v=car(b);hide();commit(op({t:'car',id:v.id,f:{archiv:!v.archiv}}));filter='alle';location.hash=''},
+ file:b=>view(b.dataset.vid,b.dataset.p), cam:()=>$('#cam').click(), pick:()=>$('#pick').click(),
+ async menu(){const n=demo?0:(await box.all().catch(()=>[])).length;show(`<h2>${esc(syncText())}</h2>${state==='err'?`<div class="note bad">${esc(lastErr)}</div>`:''}<p class="mut">Angemeldet als ${esc(me)}${ops.length||n?`. Es warten ${ops.length} Einträge und ${n} Dateien.`:''}</p>${demo?'<button class="pri full" data-a="off">Testmodus beenden</button>':'<button class="pri full" data-a="now">Jetzt abgleichen</button>'}<button class="full" style="margin-top:10px" data-a="who">Name wechseln</button>${demo?'':'<button class="plain full danger" data-a="off">Dieses Handy trennen</button>'}<button class="plain full" data-a="close">Schließen</button>`)},
+ now(){hide();folderFiles={};sync().then(render)}, who(){hide();me='';LS.del('me');render()},
+ async off(){const n=demo?0:ops.length+(await box.all().catch(()=>[])).length;if(n)return show(`<h2>Noch nicht möglich</h2><p>${n} Einträge oder Dateien sind noch nicht in der Dropbox. Bitte erst abgleichen.</p><button class="full" data-a="close">Schließen</button>`);hide();demo=false;auth=null;me='';base=empty();folderFiles={};lastErr='';state='idle';['demo','auth','me','base'].forEach(k=>LS.del(k));await box.clear().catch(()=>{});rebuild();location.hash='';render()}
+};
+const car=b=>db.vehicles.find(v=>v.id===b.dataset.id), serr=m=>{$('#serr').textContent=m};
+function key(){if(APP_KEY)return true;const k=$('#key').value.trim();if(!k){serr('Bitte zuerst den App-Schlüssel eintragen.');return false}LS.set('key',k);return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
+document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='cam'||e.target.id==='pick'){picked.push(...e.target.files);e.target.value='';$('#fl').textContent=picked.length===1?'1 Datei ausgewählt':picked.length+' Dateien ausgewählt'}});
+document.addEventListener('submit',e=>{e.preventDefault();e.target.dataset.f==='ev'?saveEv(e.target):saveCar(e.target)});
+addEventListener('hashchange',()=>{if(dlg.open)hide();render();scrollTo(0,0)});addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+setInterval(()=>{if(!document.hidden)sync()},60000);
+(async()=>{rebuild();const q=new URLSearchParams(location.search);
+  if(q.has('code')||q.has('error')){const p=LS.get('pkce');history.replaceState(null,'',location.pathname);
+    if(q.has('error'))lastErr='Die Verbindung wurde nicht zugelassen.';else if(!p||p.state!==q.get('state'))lastErr='Die Anmeldung kam in einem anderen Fenster zurück. Bitte „Anfrage senden“ mit Code nutzen.';
+    else try{await finish(q.get('code'),p.ver,true)}catch(e){lastErr=e.message}}
+  render();sync();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+</script></body></html>
